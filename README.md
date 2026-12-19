@@ -1,59 +1,83 @@
-# FarsiTimeAgoPipe
+# ngx-persian-time-ago
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.4.
+Zero-dependency Angular pipe and TypeScript utilities for formatting Persian (Farsi) and English relative time-ago strings from Jalali (Shamsi) or Gregorian dates.
 
-## Development server
+**[Live Demo](https://aminozarbian.github.io/ngx-persian-time-ago/)** | **[GitHub](https://github.com/aminozarbian/ngx-persian-time-ago)**
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- **Zero dependencies** — built-in Jalali (Shamsi) calendar parser and converter (no `moment` or `jalali-moment` required).
+- **Flexible input** — accepts Jalali date-time strings (`"1405/06/31 11:40"` or `"۱۴۰۵/۰۶/۳۱ ۱۱:۴۰:۰۰"`), ISO/Gregorian strings, `Date` objects, or epoch timestamps.
+- **Bilingual** — supports Persian (`'fa'`, default) and English (`'en'`).
+- **Configurable digits** — Latin digits by default (`5 دقیقه پیش`), or Persian digits (`۵ دقیقه پیش`) via `persianDigits: true`.
+- **Global or per-pipe config** — configure defaults once with `providePersianTimeAgo(...)` or override per template expression.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Installation
 
 ```bash
-ng generate component component-name
+npm install ngx-persian-time-ago
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Usage
+
+### Standalone Component
+
+```ts
+import { Component } from '@angular/core';
+import { PersianTimeAgoPipe } from 'ngx-persian-time-ago';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [PersianTimeAgoPipe],
+  template: `
+    <p>{{ '1405/06/31 11:40' | persianTimeAgo }}</p>
+    <p>{{ createdAt | persianTimeAgo:{ persianDigits: true } }}</p>
+    <p>{{ createdAt | persianTimeAgo:{ language: 'en' } }}</p>
+  `,
+})
+export class ExampleComponent {
+  createdAt = new Date();
+}
+```
+
+### Global Configuration
+
+```ts
+import { ApplicationConfig } from '@angular/core';
+import { providePersianTimeAgo } from 'ngx-persian-time-ago';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    providePersianTimeAgo({
+      language: 'fa',
+      persianDigits: true,
+    }),
+  ],
+};
+```
+
+### Direct Function Usage
+
+```ts
+import { formatPersianTimeAgo, parseJalaliDateTime } from 'ngx-persian-time-ago';
+
+const date = parseJalaliDateTime('1405/06/31 11:40');
+if (date) {
+  console.log(formatPersianTimeAgo(date)); // e.g. "5 دقیقه پیش"
+  console.log(formatPersianTimeAgo(date, { persianDigits: true })); // "۵ دقیقه پیش"
+}
+```
+
+## Local Development
 
 ```bash
-ng generate --help
+npm install
+npm test            # Run library unit tests
+npm run start:demo  # Run interactive demo app on http://localhost:4200
+npm run build       # Build npm package to dist/time-ago-pipe
 ```
 
-## Building
+## License
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT
