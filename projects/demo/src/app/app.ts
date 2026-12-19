@@ -18,18 +18,10 @@ interface PresetItem {
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly inputMode = signal<'preset' | 'custom'>('preset');
-  protected readonly customInput = signal('1405/06/31 11:40');
-  protected readonly presetDate = signal<Date | string>(
-    new Date(Date.now() - 5 * 60 * 1000),
-  );
+  protected readonly inputValue = signal('1405/06/31 11:40');
 
   protected readonly language = signal<TimeAgoLanguage>('fa');
   protected readonly persianDigits = signal(false);
-
-  protected readonly activeValue = computed<Date | string>(() =>
-    this.inputMode() === 'custom' ? this.customInput() : this.presetDate(),
-  );
 
   protected readonly pipeOptions = computed<PersianTimeAgoOptions>(() => ({
     language: this.language(),
@@ -108,26 +100,16 @@ export class App {
       opts.push('persianDigits: true');
     }
     const optsStr = opts.length ? `:{ ${opts.join(', ')} }` : '';
-    const sample =
-      typeof this.activeValue() === 'string'
-        ? `'${this.activeValue()}'`
-        : 'createdAt';
+    const sample = `'${this.inputValue()}'`;
     return `{{ ${sample} | persianTimeAgo${optsStr} }}`;
   });
 
   protected applyPreset(preset: PresetItem): void {
     const val = preset.getValue();
-    if (typeof val === 'string') {
-      this.customInput.set(val);
-      this.inputMode.set('custom');
-    } else {
-      this.presetDate.set(val);
-      this.inputMode.set('preset');
-    }
+    this.inputValue.set(typeof val === 'string' ? val : val.toISOString());
   }
 
   protected onCustomInputChange(value: string): void {
-    this.customInput.set(value);
-    this.inputMode.set('custom');
+    this.inputValue.set(value);
   }
 }

@@ -20,7 +20,7 @@
         <input
           id="date-input"
           type="text"
-          [ngModel]="customInput()"
+          [ngModel]="inputValue()"
           (ngModelChange)="onCustomInputChange($event)"
           placeholder="e.g. 1405/06/31 11:40 or 2026-12-19T10:00:00Z"
         />
@@ -86,7 +86,7 @@
         class="result-value"
         [attr.dir]="language() === 'fa' ? 'rtl' : 'ltr'"
       >
-        {{ activeValue() | persianTimeAgo: pipeOptions() }}
+        {{ inputValue() | persianTimeAgo: pipeOptions() }}
       </div>
       <pre class="code-preview"><code>{{ codeSnippet() }}</code></pre>
     </div>
