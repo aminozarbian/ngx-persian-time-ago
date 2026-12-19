@@ -1,0 +1,34 @@
+{
+  "name": "ngx-persian-time-ago",
+  "version": "0.1.0",
+  "description": "Zero-dependency Angular pipe and utilities for formatting Persian (Farsi) and English relative time-ago strings from Jalali (Shamsi) or Gregorian dates.",
+  "keywords": [
+    "angular",
+    "persian",
+    "farsi",
+    "jalali",
+    "shamsi",
+    "time-ago",
+    "timeago",
+    "pipe",
+    "ngx",
+    "relative-time"
+  ],
+  "license": "MIT",
+  "homepage": "https://aminozarbian.github.io/ngx-persian-time-ago/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aminozarbian/ngx-persian-time-ago.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aminozarbian/ngx-persian-time-ago/issues"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=17.0.0",
+    "@angular/core": ">=17.0.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  }
+}

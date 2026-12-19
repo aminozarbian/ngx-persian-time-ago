@@ -12,12 +12,27 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "ngx-persian-time-ago": ["./projects/time-ago-pipe/src/public-api.ts"],
+      "time-ago-pipe": ["./dist/time-ago-pipe"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/time-ago-pipe/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/time-ago-pipe/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/demo/tsconfig.app.json"
+    }
+  ]
 }

@@ -1,0 +1,118 @@
+<main class="container">
+  <header class="hero">
+    <div class="badge">Zero-dependency Angular Pipe</div>
+    <h1>ngx-persian-time-ago</h1>
+    <p class="subtitle">
+      Format Jalali (Shamsi) or Gregorian dates into Persian &amp; English
+      relative time-ago strings.
+    </p>
+    <div class="install-box">
+      <code>npm install ngx-persian-time-ago</code>
+    </div>
+  </header>
+
+  <section class="card playground">
+    <h2>Interactive Playground</h2>
+
+    <div class="controls-grid">
+      <div class="field">
+        <label for="date-input">Date / Jalali / ISO Input</label>
+        <input
+          id="date-input"
+          type="text"
+          [ngModel]="customInput()"
+          (ngModelChange)="onCustomInputChange($event)"
+          placeholder="e.g. 1405/06/31 11:40 or 2026-12-19T10:00:00Z"
+        />
+      </div>
+
+      <div class="field">
+        <label>Language</label>
+        <div class="toggle-group">
+          <button
+            type="button"
+            [class.active]="language() === 'fa'"
+            (click)="language.set('fa')"
+          >
+            Persian (fa)
+          </button>
+          <button
+            type="button"
+            [class.active]="language() === 'en'"
+            (click)="language.set('en')"
+          >
+            English (en)
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Digits (Persian mode)</label>
+        <div class="toggle-group">
+          <button
+            type="button"
+            [class.active]="!persianDigits()"
+            (click)="persianDigits.set(false)"
+          >
+            Latin (0-9)
+          </button>
+          <button
+            type="button"
+            [class.active]="persianDigits()"
+            (click)="persianDigits.set(true)"
+          >
+            Persian (۰-۹)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="presets">
+      <span class="presets-label">Presets:</span>
+      @for (preset of presets; track preset.label) {
+        <button
+          type="button"
+          class="preset-btn"
+          (click)="applyPreset(preset)"
+        >
+          {{ preset.label }}
+        </button>
+      }
+    </div>
+
+    <div class="result-box">
+      <div class="result-label">Pipe Output</div>
+      <div
+        class="result-value"
+        [attr.dir]="language() === 'fa' ? 'rtl' : 'ltr'"
+      >
+        {{ activeValue() | persianTimeAgo: pipeOptions() }}
+      </div>
+      <pre class="code-preview"><code>{{ codeSnippet() }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>All Supported Intervals</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Elapsed</th>
+            <th>Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of sampleIntervals; track item.label) {
+            <tr>
+              <td>{{ item.label }}</td>
+              <td [attr.dir]="language() === 'fa' ? 'rtl' : 'ltr'">
+                {{ item.value | persianTimeAgo: pipeOptions() }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
