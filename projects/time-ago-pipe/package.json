@@ -1,6 +1,6 @@
 {
   "name": "ngx-persian-time-ago",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Zero-dependency Angular pipe and utilities for formatting Persian (Farsi) and English relative time-ago strings from Jalali (Shamsi) or Gregorian dates.",
   "keywords": [
     "angular",
