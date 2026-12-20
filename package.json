@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build time-ago-pipe",
     "build:demo": "ng build demo",
     "start:demo": "ng serve demo",
     "watch": "ng build --watch --configuration development",

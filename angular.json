@@ -15,7 +15,14 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/time-ago-pipe/tsconfig.lib.json"
+            "tsConfig": "projects/time-ago-pipe/tsconfig.lib.json",
+            "assets": [
+              {
+                "glob": "LICENSE",
+                "input": ".",
+                "output": "."
+              }
+            ]
           },
           "configurations": {
             "production": {},
